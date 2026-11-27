@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PUBG AI Aimbot Download for Windows | YOLO Vision Aim Assist</title>
+
+<meta name="description" content="Download PUBG AI Aimbot for Windows. YOLO-based enemy detection, PID-controlled smooth aiming, external vision engine, and GPU acceleration for PUBG players.">
+
+<meta name="keywords" content="PUBG AI Aimbot, PUBG Aimbot Download, YOLO Aimbot, PUBG Aim Assist, External Aimbot, PID Aimbot, PUBG Windows Aimbot">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="PUBG AI Aimbot">
+<meta name="theme-color" content="#0a0500">
+
+<link rel="canonical" href="https://pubg-ai-assist.github.io/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="PUBG AI Aimbot Download for Windows">
+<meta property="og:description" content="YOLO vision detection with PID-controlled smooth aiming for PUBG. External, GPU-accelerated.">
+<meta property="og:url" content="https://pubg-ai-assist.github.io/">
+<meta property="og:image" content="https://pubg-ai-assist.github.io/preview.jpg">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PUBG AI Aimbot Download">
+<meta name="twitter:description" content="Vision-based AI aim assist for PUBG on Windows.">
+<meta name="twitter:image" content="https://pubg-ai-assist.github.io/preview.jpg">
+
+<!-- Schema -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"PUBG AI Aimbot",
+  "applicationCategory":"GameApplication",
+  "operatingSystem":"Windows 10, Windows 11",
+  "description":"PUBG AI Aimbot is a vision-based aim assist tool using YOLO detection and PID-controlled mouse movement.",
+  "offers":{
+    "@type":"Offer",
+    "price":"0",
+    "priceCurrency":"USD"
+  },
+  "url":"https://pubg-ai-assist.github.io/"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:#0a0500;
+  color:#ffffff;
+  overflow-x:hidden;
+  line-height:1.8;
+}
+
+body::before{
+  content:'';
+  position:fixed;
+  width:700px;
+  height:700px;
+  background:radial-gradient(circle,#f9731635,transparent 70%);
+  top:-250px;
+  left:-250px;
+  z-index:-1;
+}
+
+body::after{
+  content:'';
+  position:fixed;
+  width:700px;
+  height:700px;
+  background:radial-gradient(circle,#eab30835,transparent 70%);
+  bottom:-250px;
+  right:-250px;
+  z-index:-1;
+}
+
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:999;
+  backdrop-filter:blur(18px);
+  background:rgba(10,5,0,.8);
+  border-bottom:1px solid rgba(249,115,22,.15);
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 0;
+}
+
+.logo{
+  font-size:1.8rem;
+  font-weight:900;
+  background:linear-gradient(to right,#fb923c,#facc15);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#fed7aa;
+  font-weight:500;
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  color:#ffffff;
+}
+
+.download-btn{
+  background:linear-gradient(135deg,#ea580c,#f59e0b);
+  padding:14px 24px;
+  border-radius:14px;
+  color:#fff !important;
+  font-weight:700;
+  box-shadow:0 10px 30px rgba(234,88,12,.35);
+}
+
+.hero{
+  min-height:95vh;
+  display:flex;
+  align-items:center;
+  text-align:center;
+  padding:100px 0;
+}
+
+.hero h1{
+  font-size:4.8rem;
+  line-height:1.05;
+  margin-bottom:25px;
+  font-weight:900;
+}
+
+.gradient{
+  background:linear-gradient(to right,#fb923c,#facc15);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+  max-width:950px;
+  margin:auto;
+  color:#d6d3d1;
+  font-size:1.15rem;
+}
+
+.hero-buttons{
+  margin-top:40px;
+  display:flex;
+  gap:18px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:18px 32px;
+  border-radius:18px;
+  text-decoration:none;
+  font-weight:800;
+  transition:.3s;
+}
+
+.primary{
+  background:linear-gradient(135deg,#ea580c,#f59e0b);
+  color:#fff;
+  box-shadow:0 20px 40px rgba(234,88,12,.35);
+}
+
+.secondary{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  color:#fff;
+}
+
+.btn:hover{
+  transform:translateY(-4px);
+}
+
+.stats{
+  margin-top:70px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.stat-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(249,115,22,.15);
+  border-radius:24px;
+  padding:35px;
+  backdrop-filter:blur(12px);
+  transition:.3s;
+}
+
+.stat-card:hover{
+  transform:translateY(-5px);
+  border-color:#f97316;
+}
+
+.stat-card h3{
+  font-size:2rem;
+  margin-bottom:10px;
+  background:linear-gradient(to right,#fb923c,#facc15);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.stat-card p{
+  color:#a8a29e;
+  font-size:0.9rem;
+}
+
+section{
+  padding:100px 0;
+}
+
+.section-title{
+  text-align:center;
+  font-size:2.8rem;
+  margin-bottom:20px;
+  font-weight:900;
+}
+
+.section-sub{
+  text-align:center;
+  color:#d6d3d1;
+  max-width:900px;
+  margin:auto auto 60px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:24px;
+}
+
+.feature{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(249,115,22,.15);
+  border-radius:24px;
+  padding:35px;
+  transition:.3s;
+}
+
+.feature:hover{
+  transform:translateY(-5px);
+  border-color:#f97316;
+}
+
+.feature h3{
+  margin-bottom:18px;
+  font-size:1.35rem;
+  color:#fdba74;
+}
+
+.feature p{
+  color:#d6d3d1;
+}
+
+.steps{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:24px;
+}
+
+.step{
+  position:relative;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(249,115,22,.15);
+  border-radius:24px;
+  padding:35px;
+}
+
+.step span{
+  position:absolute;
+  top:15px;
+  right:20px;
+  font-size:3rem;
+  font-weight:900;
+  color:rgba(249,115,22,.15);
+}
+
+.step h3{
+  margin-bottom:12px;
+  font-size:1.1rem;
+  color:#fdba74;
+}
+
+.step p{
+  color:#d6d3d1;
+  font-size:0.95rem;
+}
+
+.faq{
+  max-width:900px;
+  margin:auto;
+}
+
+.faq-item{
+  margin-bottom:18px;
+  border-radius:18px;
+  overflow:hidden;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(249,115,22,.15);
+}
+
+.faq-question{
+  padding:24px;
+  cursor:pointer;
+  font-weight:700;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#fdba74;
+}
+
+.faq-answer{
+  max-height:0;
+  overflow:hidden;
+  transition:.4s;
+  padding:0 24px;
+  color:#d6d3d1;
+}
+
+.faq-item.active .faq-answer{
+  max-height:300px;
+  padding:0 24px 24px;
+}
+
+footer{
+  padding:50px 0;
+  border-top:1px solid rgba(249,115,22,.15);
+  text-align:center;
+  color:#78716c;
+}
+
+.sticky-download{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  z-index:999;
+}
+
+.sticky-download a{
+  text-decoration:none;
+  color:#fff;
+  font-weight:800;
+  padding:18px 28px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#ea580c,#f59e0b);
+  display:inline-block;
+  box-shadow:0 15px 40px rgba(234,88,12,.35);
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+  100%{transform:scale(1);}
+}
+
+@media(max-width:768px){
+
+  .hero h1{
+    font-size:3rem;
+  }
+
+  .nav-links{
+    display:none;
+  }
+
+  .section-title{
+    font-size:2rem;
+  }
+
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+
+<div class="container">
+
+<nav>
+
+<div class="logo">
+PUBG AI Aimbot
+</div>
+
+<div class="nav-links">
+
+<a href="#features">Features</a>
+<a href="#install">Install</a>
+<a href="#faq">FAQ</a>
+
+<a href="https://a777.lt/i4cHva" class="download-btn">
+Download
+</a>
+
+</div>
+
+</nav>
+
+</div>
+
+</header>
+
+<section class="hero">
+
+<div class="container">
+
+<h1>
+Download <span class="gradient">PUBG AI Aimbot</span><br>
+For Windows
+</h1>
+
+<p>
+PUBG AI Aimbot is a vision-based aim assist tool built for Windows users who want real-time enemy detection and smooth aim control. The tool uses YOLO deep learning models to identify enemies from screen pixels, then applies PID-controlled mouse movement for natural-looking aim correction. No game memory reading, no injection — everything runs externally on your GPU.
+</p>
+
+<div class="hero-buttons">
+
+<a href="https://a777.lt/i4cHva" class="btn primary">
+Download PUBG AI Aimbot
+</a>
+
+<a href="#features" class="btn secondary">
+Explore Features
+</a>
+
+</div>
+
+<div class="stats">
+
+<div class="stat-card">
+<h3>YOLO</h3>
+<p>Real-Time Detection</p>
+</div>
+
+<div class="stat-card">
+<h3>PID</h3>
+<p>Smooth Aim Control</p>
+</div>
+
+<div class="stat-card">
+<h3>External</h3>
+<p>No Memory Reading</p>
+</div>
+
+<div class="stat-card">
+<h3>Windows</h3>
+<p>Windows 10 & 11 Support</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="features">
+
+<div class="container">
+
+<h2 class="section-title">
+PUBG AI Aimbot Features
+</h2>
+
+<p class="section-sub">
+PUBG AI Aimbot combines GPU-accelerated vision inference with precise mouse control, giving you a complete external aim assist pipeline without touching the game process.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>YOLO Vision Detection</h3>
+
+<p>
+The aimbot uses trained YOLO models to detect enemy players from screen captures in real time. Detection runs on your GPU, keeping latency low even during intense firefights.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>PID Smooth Aim</h3>
+
+<p>
+A dual-axis PID controller translates target positions into smooth mouse movement. Segmented tuning handles large, medium, and small errors differently for natural-looking aim.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>External Architecture</h3>
+
+<p>
+No DLL injection, no memory reading. The tool captures your screen, processes frames, and moves the mouse through standard input APIs — all outside the game process.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>GPU Acceleration</h3>
+
+<p>
+Supports CUDA and ONNX Runtime for fast inference. A dedicated GPU keeps detection latency under 20ms on modern hardware.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Configurable Hotkeys</h3>
+
+<p>
+Bind aim assist, trigger, and toggle keys to your preference. Adjust detection confidence, aim speed, and target selection mode from the overlay.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Low CPU Usage</h3>
+
+<p>
+Vision inference runs on the GPU, leaving the CPU free for the game. The overlay is lightweight and does not compete for system resources.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+What Is PUBG AI Aimbot?
+</h2>
+
+<p class="section-sub">
+PUBG AI Aimbot is an external aim assist tool that uses computer vision to detect enemies and control your mouse. It is designed for players who want to understand and experiment with AI-based aiming techniques in a controlled environment.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Computer Vision Aim Assist</h3>
+
+<p>
+The tool treats your screen as input. A YOLO model identifies enemy bounding boxes, and a control loop moves the mouse toward the closest target when you hold the aim key.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Built for Windows</h3>
+
+<p>
+PUBG AI Aimbot runs on Windows 10 and Windows 11. It requires Python 3.8+ or a packaged executable, depending on the build you download.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>GPU-Accelerated Pipeline</h3>
+
+<p>
+Screen capture, model inference, and mouse control form a tight loop. GPU inference keeps the pipeline fast enough for real-time use.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="install">
+
+<div class="container">
+
+<h2 class="section-title">
+How To Install PUBG AI Aimbot
+</h2>
+
+<p class="section-sub">
+Follow these steps to set up PUBG AI Aimbot on your Windows PC. A GPU is strongly recommended for real-time inference.
+</p>
+
+<div class="steps">
+
+<div class="step">
+
+<span>1</span>
+
+<h3>Prepare Environment</h3>
+
+<p>
+Install Python 3.8+ and the required dependencies: ultralytics, OpenCV, ONNX Runtime (or PyTorch with CUDA). Verify your GPU drivers are up to date.
+</p>
+
+</div>
+
+<div class="step">
+
+<span>2</span>
+
+<h3>Load The Model</h3>
+
+<p>
+Place your trained YOLO model in the weights folder. The model should be trained on PUBG player characters for best detection accuracy.
+</p>
+
+</div>
+
+<div class="step">
+
+<span>3</span>
+
+<h3>Configure Settings</h3>
+
+<p>
+Set your screen capture region, detection confidence threshold, aim speed, and hotkeys in the config file or overlay menu.
+</p>
+
+</div>
+
+<div class="step">
+
+<span>4</span>
+
+<h3>Launch & Tune</h3>
+
+<p>
+Run the aimbot, join a training match, and adjust PID parameters until the aim movement feels natural to you.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Why PUBG AI Aimbot Is Popular
+</h2>
+
+<p class="section-sub">
+Vision-based aim assist has become the preferred approach for users who want external tools that do not interact with game memory.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>No Memory Reading</h3>
+
+<p>
+Because the tool only reads screen pixels, it avoids the memory access patterns that traditional aimbots rely on.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Natural Aim Movement</h3>
+
+<p>
+PID control produces smooth, human-like cursor movement instead of instant snapping, which feels more natural during gameplay.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Active Development</h3>
+
+<p>
+The vision-based aimbot community actively shares updated YOLO models and tuning guides for different games and resolutions.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Common PUBG AI Aimbot Problems
+</h2>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Aimbot Not Detecting Enemies</h3>
+
+<p>
+Check that your YOLO model is loaded correctly and that the screen capture region covers the game window. Lower the confidence threshold if detection is too strict.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>High Latency or Stuttering</h3>
+
+<p>
+Ensure GPU inference is enabled. Running the model on CPU will cause significant lag. Update your GPU drivers and close background applications.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Aim Feels Too Fast or Too Slow</h3>
+
+<p>
+Adjust the PID parameters. Increase proportional gain for faster response, or reduce it for smoother movement. Tune each axis separately.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Is PUBG AI Aimbot Safe?
+</h2>
+
+<p class="section-sub">
+PUBG AI Aimbot runs externally and does not modify game files or read game memory. However, users should understand how the tool works before using it.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>External by Design</h3>
+
+<p>
+The tool captures screen frames and moves the mouse through standard APIs. It does not inject code into the game process or read game memory.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Understand the Risks</h3>
+
+<p>
+Using aim assist tools may violate the game's terms of service. Users are responsible for understanding and accepting these risks.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Keep It Updated</h3>
+
+<p>
+YOLO models and inference libraries receive regular updates. Using the latest versions improves detection accuracy and stability.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="faq">
+
+<div class="container">
+
+<h2 class="section-title">
+Frequently Asked Questions
+</h2>
+
+<div class="faq">
+
+<div class="faq-item">
+
+<div class="faq-question">
+Is PUBG AI Aimbot free?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+The tool itself is open and free to use. You need to provide your own YOLO model and have compatible hardware for GPU inference.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">
+Does it work on Windows 11?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+Yes. PUBG AI Aimbot supports Windows 10 and Windows 11 64-bit systems with a DirectX 11 compatible GPU.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">
+Do I need a GPU?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+A GPU is strongly recommended. CPU inference is possible but will introduce noticeable latency, making real-time aim assist impractical.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">
+Does it read game memory?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+No. The aimbot is external and vision-based. It captures screen pixels and moves the mouse through standard input APIs without reading or modifying game memory.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Disclaimer
+</h2>
+
+<div class="feature" style="max-width:1000px;margin:auto;">
+
+<p>
+PUBG AI Aimbot is an independent third-party tool created for educational and research purposes. This website is not affiliated with, endorsed by, or associated with Krafton or PUBG Corporation.
+</p>
+
+<br>
+
+<p>
+PUBG is a registered trademark of Krafton. Users are responsible for how they use this tool and for complying with the terms of service of any game they play.
+</p>
+
+<br>
+
+<p>
+The information provided on this website is for informational purposes only. Detection accuracy, performance, and compatibility may vary depending on hardware, model quality, and game updates.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<div class="container">
+
+<p>
+© 2026 PUBG AI Aimbot. All Rights Reserved.
+</p>
+
+</div>
+
+</footer>
+
+<div class="sticky-download">
+
+<a href="https://a777.lt/i4cHva">
+Download PUBG AI Aimbot
+</a>
+
+</div>
+
+<script>
+
+const faqItems = document.querySelectorAll('.faq-item');
+
+faqItems.forEach(item => {
+
+item.addEventListener('click', () => {
+
+item.classList.toggle('active');
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
